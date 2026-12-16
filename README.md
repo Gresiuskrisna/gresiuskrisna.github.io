@@ -7,11 +7,11 @@ Website portofolio pribadi Gresius Krisna Samuel (Samuel).
 
 ## Isinya
 
-- Tentang, keahlian, proyek, pengalaman, prestasi, dan kontak
-- Filter proyek per kategori dan detail tiap proyek dalam popup
-- Daftar repo terbaru yang diambil langsung dari GitHub
+- Empat halaman yang ganti pakai tab: Beranda, Project, Tentang, Kontak (di HP menunya ada di bawah)
+- Filter project per kategori dan detail tiap project dalam popup
+- Daftar repo yang terakhir di-update, diambil langsung dari GitHub
 - Dua bahasa (Indonesia / English) dan mode terang / gelap, pilihan pengunjung diingat
-- Command palette: tekan `Ctrl K` atau `/` untuk lompat ke bagian mana pun
+- Pencarian cepat: tekan `Ctrl K` atau `/`. Tombol `1`–`4` buat pindah halaman
 - Jam lokal Samarinda (WITA)
 - Form kontak yang membuka aplikasi email pengunjung
 - Halaman `links.html` model link-in-bio dan halaman 404
@@ -24,8 +24,7 @@ Semua teks dan data ada di [`js/data.js`](js/data.js):
 
 - `PROFILE`: nama, email, Instagram, GitHub
 - `SKILLS`: daftar keahlian
-- `PROJECTS`: tambah objek baru di sini untuk nambah proyek
-- `EXPERIENCE` dan `AWARDS`: pengalaman dan prestasi
+- `PROJECTS`: tambah objek baru di sini untuk nambah project
 - `I18N`: teks antarmuka dalam dua bahasa
 
 Edit, commit, push. GitHub Pages akan update otomatis dalam satu atau dua menit.

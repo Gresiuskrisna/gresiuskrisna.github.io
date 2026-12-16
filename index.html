@@ -2,15 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gresius Krisna Samuel — Programmer</title>
-  <meta name="description" content="Portofolio Gresius Krisna Samuel (Samuel), programmer dan mahasiswa di Samarinda.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samuel — Programmer di Samarinda</title>
+  <meta name="description" content="Gresius Krisna Samuel (Samuel). Programmer di Samarinda, kebanyakan ngoding pakai Python.">
   <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gresius Krisna Samuel — Programmer">
-  <meta property="og:description" content="Project, pengalaman, dan kontak Samuel. Programmer dari Samarinda.">
+  <meta property="og:title" content="Samuel — Programmer di Samarinda">
+  <meta property="og:description" content="Project dan kontak Samuel.">
   <meta property="og:url" content="https://gresiuskrisna.github.io/Portofolio/">
   <meta property="og:image" content="https://gresiuskrisna.github.io/Portofolio/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="css/style.css">
 
   <script>
-    // Pasang tema & bahasa sebelum halaman tampil, biar nggak kedip.
+    // Pasang tema sebelum halaman tampil, biar nggak kedip.
     (function () {
       try {
         var t = localStorage.getItem("theme");
@@ -35,20 +35,18 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Lewati ke konten</a>
-
-  <header class="topbar" id="top">
+  <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="Beranda">
+      <a class="brand" href="#home" data-view-link="home" aria-label="Beranda">
         <span class="brand-mark" aria-hidden="true">GS</span>
         <span class="brand-name">Samuel</span>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Navigasi utama">
-        <a href="#about" data-i18n="nav.about">Tentang</a>
-        <a href="#projects" data-i18n="nav.projects">Proyek</a>
-        <a href="#experience" data-i18n="nav.experience">Pengalaman</a>
-        <a href="#contact" data-i18n="nav.contact">Kontak</a>
+      <nav class="tabs" aria-label="Menu">
+        <a href="#home" data-view-link="home" data-i18n="nav.home">Beranda</a>
+        <a href="#projects" data-view-link="projects" data-i18n="nav.projects">Project</a>
+        <a href="#about" data-view-link="about" data-i18n="nav.about">Tentang</a>
+        <a href="#contact" data-view-link="contact" data-i18n="nav.contact">Kontak</a>
       </nav>
 
       <div class="tools">
@@ -63,161 +61,162 @@
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         </button>
-        <button class="tool tool-menu" type="button" data-action="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero wrap">
-      <p class="kicker mono" data-i18n="hero.kicker">Programmer · Mahasiswa · Samarinda</p>
-      <h1 class="hero-title" data-i18n="hero.title">Aku bikin program yang sederhana, rapi, dan bisa langsung dipakai.</h1>
-      <p class="hero-lead" data-i18n="hero.lead">Halo, aku Samuel.</p>
+    <!-- BERANDA -->
+    <section class="view wrap" id="view-home" data-view="home" aria-labelledby="home-title">
+      <div class="home">
+        <div class="home-intro">
+          <p class="kicker mono" data-i18n="hero.kicker">Programmer di Samarinda</p>
+          <h1 class="hero-title" id="home-title" data-i18n="hero.title">Halo, aku Samuel.</h1>
+          <p class="hero-lead" data-i18n="hero.lead"></p>
 
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#projects" data-i18n="hero.cta.projects">Lihat proyek</a>
-        <a class="btn" href="#contact" data-i18n="hero.cta.contact">Hubungi aku</a>
-      </div>
-
-      <dl class="hero-meta">
-        <div>
-          <dt class="mono"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Terbuka untuk kolaborasi</span></dt>
-        </div>
-        <div>
-          <dt class="mono" data-i18n="hero.localtime">Jam di Samarinda</dt>
-          <dd id="clock" class="mono">--.--</dd>
-        </div>
-      </dl>
-
-      <ul class="stats" aria-label="Ringkasan">
-        <li><b id="stat-repos">14</b><span data-i18n="stat.repos">repo publik</span></li>
-        <li><b id="stat-projects">7</b><span data-i18n="stat.projects">proyek di sini</span></li>
-        <li><b id="stat-since">2026</b><span data-i18n="stat.since">mulai aktif di GitHub</span></li>
-      </ul>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>01</span> <span data-i18n="about.label">Tentang</span></h2>
-        <div class="prose">
-          <p data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-          <p data-i18n="about.p3"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>02</span> <span data-i18n="skills.label">Keahlian</span></h2>
-        <div class="skills" id="skills-list"></div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>03</span> <span data-i18n="projects.label">Proyek</span></h2>
-        <div>
-          <p class="muted intro" data-i18n="projects.intro"></p>
-          <div class="filters" role="tablist" aria-label="Filter proyek">
-            <button class="chip" role="tab" data-filter="all" aria-selected="true" data-i18n="filter.all">Semua</button>
-            <button class="chip" role="tab" data-filter="app" aria-selected="false" data-i18n="filter.app">Aplikasi</button>
-            <button class="chip" role="tab" data-filter="python" aria-selected="false" data-i18n="filter.python">Python</button>
-            <button class="chip" role="tab" data-filter="course" aria-selected="false" data-i18n="filter.course">Latihan kuliah</button>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#projects" data-view-link="projects" data-i18n="hero.cta.projects">Lihat project</a>
+            <a class="btn" href="#contact" data-view-link="contact" data-i18n="hero.cta.contact">Kontak aku</a>
           </div>
-          <ol class="projects" id="project-list"></ol>
-        </div>
-      </div>
-    </section>
 
-    <!-- GITHUB ACTIVITY -->
-    <section class="section" id="activity">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>04</span> <span data-i18n="activity.label">Aktivitas</span></h2>
-        <div>
-          <p class="muted intro" data-i18n="activity.intro"></p>
-          <ul class="repos" id="repo-list">
-            <li class="muted" data-i18n="activity.loading">Memuat dari GitHub…</li>
+          <p class="hero-meta mono">
+            <span><i class="dot" aria-hidden="true"></i><span data-i18n="hero.status"></span></span>
+            <span><span data-i18n="hero.localtime"></span> <b id="clock">--.--</b></span>
+          </p>
+
+          <ul class="stats">
+            <li><b id="stat-repos">14</b><span data-i18n="stat.repos"></span></li>
+            <li><b id="stat-projects">7</b><span data-i18n="stat.projects"></span></li>
+            <li><b id="stat-since">2025</b><span data-i18n="stat.since"></span></li>
           </ul>
-          <a class="link-arrow" href="https://github.com/Gresiuskrisna" target="_blank" rel="noopener"><span data-i18n="activity.more">Semua repo di GitHub</span> ↗</a>
+        </div>
+
+        <aside class="home-featured">
+          <div class="side-head">
+            <h2 class="mono muted" data-i18n="home.featured">Project pilihan</h2>
+            <a class="mono" href="#projects" data-view-link="projects"><span data-i18n="home.all">Semua project</span> →</a>
+          </div>
+          <ul class="cards" id="featured-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECT -->
+    <section class="view wrap" id="view-projects" data-view="projects" aria-labelledby="projects-title" hidden>
+      <div class="view-head">
+        <div>
+          <h1 class="view-title" id="projects-title" data-i18n="projects.title">Project</h1>
+          <p class="muted" data-i18n="projects.intro"></p>
+        </div>
+        <div class="segment" role="tablist">
+          <button role="tab" data-seg="list" aria-selected="true" data-i18n="seg.projects">Pilihan</button>
+          <button role="tab" data-seg="activity" aria-selected="false" data-i18n="seg.activity">Baru di-update</button>
+        </div>
+      </div>
+
+      <div data-seg-panel="list">
+        <div class="filters" aria-label="Filter">
+          <button class="chip" data-filter="all" aria-pressed="true" data-i18n="filter.all">Semua</button>
+          <button class="chip" data-filter="app" aria-pressed="false" data-i18n="filter.app">Aplikasi</button>
+          <button class="chip" data-filter="python" aria-pressed="false" data-i18n="filter.python">Python</button>
+          <button class="chip" data-filter="course" aria-pressed="false" data-i18n="filter.course">Tugas kuliah</button>
+        </div>
+        <ul class="cards cards-grid" id="project-list"></ul>
+      </div>
+
+      <div data-seg-panel="activity" hidden>
+        <p class="muted panel-intro" data-i18n="activity.intro"></p>
+        <ul class="repos" id="repo-list"></ul>
+        <a class="link-arrow" href="https://github.com/Gresiuskrisna?tab=repositories" target="_blank" rel="noopener"><span data-i18n="activity.more">Semua repo</span> ↗</a>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="view wrap" id="view-about" data-view="about" aria-labelledby="about-title" hidden>
+      <div class="split">
+        <div>
+          <h1 class="view-title" id="about-title" data-i18n="about.title">Tentang aku</h1>
+          <div class="prose">
+            <p data-i18n="about.p1"></p>
+            <p data-i18n="about.p2"></p>
+            <p data-i18n="about.p3"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="mono muted panel-title" data-i18n="skills.title">Yang aku pakai</h2>
+          <div class="skills" id="skills-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>05</span> <span data-i18n="experience.label">Pengalaman</span></h2>
-        <ol class="timeline" id="experience-list"></ol>
-      </div>
-    </section>
-
-    <!-- AWARDS -->
-    <section class="section" id="awards">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>06</span> <span data-i18n="awards.label">Prestasi</span></h2>
-        <ul class="awards" id="award-list"></ul>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="wrap grid">
-        <h2 class="label mono"><span>07</span> <span data-i18n="contact.label">Kontak</span></h2>
-        <div class="contact">
-          <h3 class="contact-title" data-i18n="contact.title"></h3>
-          <p class="muted" data-i18n="contact.lead"></p>
-
+    <!-- KONTAK -->
+    <section class="view wrap" id="view-contact" data-view="contact" aria-labelledby="contact-title" hidden>
+      <div class="split">
+        <div>
+          <h1 class="view-title" id="contact-title" data-i18n="contact.title">Mau ngobrol?</h1>
+          <p class="muted lead-sm" data-i18n="contact.lead"></p>
           <ul class="contact-list">
-            <li>
-              <span class="mono muted">Email</span>
-              <a href="mailto:gresiuskrisna.s@gmail.com" id="email-link">gresiuskrisna.s@gmail.com</a>
-              <button class="mini" type="button" data-action="copy-email" data-i18n="contact.copy">Salin</button>
-            </li>
             <li>
               <span class="mono muted">Instagram</span>
               <a href="https://instagram.com/nathzellw" target="_blank" rel="noopener">@nathzellw</a>
+            </li>
+            <li>
+              <span class="mono muted">Email</span>
+              <a href="mailto:gresiuskrisna.s@gmail.com">gresiuskrisna.s@gmail.com</a>
+              <button class="mini" type="button" data-action="copy-email" data-i18n="contact.copy">Salin</button>
             </li>
             <li>
               <span class="mono muted">GitHub</span>
               <a href="https://github.com/Gresiuskrisna" target="_blank" rel="noopener">Gresiuskrisna</a>
             </li>
           </ul>
-
-          <form class="form" id="contact-form">
-            <label>
-              <span data-i18n="form.name">Nama</span>
-              <input name="name" type="text" autocomplete="name" required data-i18n-attr="placeholder:form.name.ph">
-            </label>
-            <label>
-              <span data-i18n="form.message">Pesan</span>
-              <textarea name="message" rows="4" required data-i18n-attr="placeholder:form.message.ph"></textarea>
-            </label>
-            <div class="form-foot">
-              <button class="btn btn-solid" type="submit" data-i18n="form.send">Kirim lewat email</button>
-              <small class="muted" data-i18n="form.note"></small>
-            </div>
-          </form>
         </div>
+
+        <form class="panel form" id="contact-form">
+          <h2 class="mono muted panel-title" data-i18n="form.title">Atau tulis di sini</h2>
+          <label>
+            <span data-i18n="form.name">Nama</span>
+            <input name="name" type="text" autocomplete="name" required data-i18n-attr="placeholder:form.name.ph">
+          </label>
+          <label>
+            <span data-i18n="form.message">Pesan</span>
+            <textarea name="message" rows="4" required data-i18n-attr="placeholder:form.message.ph"></textarea>
+          </label>
+          <div class="form-foot">
+            <button class="btn btn-solid" type="submit" data-i18n="form.send">Kirim</button>
+            <small class="muted" data-i18n="form.note"></small>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <p class="muted">© <span id="year">2026</span> Gresius Krisna Samuel. <span data-i18n="footer.made"></span></p>
-      <p class="footer-links">
-        <a href="links.html" data-i18n="footer.links">Halaman link</a>
-        <a href="#top" data-i18n="footer.top">Kembali ke atas</a>
-      </p>
+  <footer class="wrap">
+    <div class="footer">
+      <span class="muted">© <span id="year">2026</span> Samuel</span>
+      <a class="muted" href="links.html" data-i18n="footer.links">Semua link</a>
     </div>
   </footer>
+
+  <!-- Menu bawah (HP) -->
+  <nav class="bottombar" aria-label="Menu">
+    <a href="#home" data-view-link="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg>
+      <span data-i18n="nav.home">Beranda</span>
+    </a>
+    <a href="#projects" data-view-link="projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="nav.projects">Project</span>
+    </a>
+    <a href="#about" data-view-link="about">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+      <span data-i18n="nav.about">Tentang</span>
+    </a>
+    <a href="#contact" data-view-link="contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+      <span data-i18n="nav.contact">Kontak</span>
+    </a>
+  </nav>
 
   <!-- Detail project -->
   <dialog class="sheet" id="project-dialog" aria-labelledby="sheet-title">
@@ -225,7 +224,7 @@
   </dialog>
 
   <!-- Command palette -->
-  <dialog class="palette" id="palette" aria-label="Perintah">
+  <dialog class="palette" id="palette" aria-label="Cari">
     <input class="palette-input" id="palette-input" type="text" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:palette.ph">
     <ul class="palette-list" id="palette-list" role="listbox"></ul>
     <p class="palette-hint mono muted" data-i18n="palette.hint"></p>
@@ -234,7 +233,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <noscript>
-    <p class="wrap noscript">Aktifkan JavaScript untuk melihat daftar project. Semua kode ada di <a href="https://github.com/Gresiuskrisna">github.com/Gresiuskrisna</a>.</p>
+    <p class="wrap noscript">Nyalain JavaScript buat lihat isinya. Semua kode ada di <a href="https://github.com/Gresiuskrisna">github.com/Gresiuskrisna</a>.</p>
   </noscript>
 
   <script src="js/data.js"></script>
