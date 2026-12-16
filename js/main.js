@@ -10,17 +10,17 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
 
-  // Default Bahasa Indonesia; pilihan pengunjung diingat.
+  // Default English; pilihan pengunjung diingat.
   let lang = store.get("lang");
-  if (!I18N[lang]) lang = "id";
+  if (!I18N[lang]) lang = "en";
   let filter = "all";
   let view = "home";
 
   const VIEWS = ["home", "projects", "about", "contact"];
   const NAV_KEY = { home: "nav.home", projects: "nav.projects", about: "nav.about", contact: "nav.contact" };
 
-  const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.id[key] || key;
-  const pick = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.id : v);
+  const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  const pick = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.en : v);
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -34,7 +34,7 @@
         el.setAttribute(attr, t(key));
       });
     });
-    $(".lang-label").textContent = lang === "id" ? "EN" : "ID";
+    $(".lang-label").textContent = lang === "en" ? "ID" : "EN";
     renderSkills();
     renderFeatured();
     renderProjects();
@@ -80,7 +80,7 @@
   }
 
   function setTitle() {
-    document.title = view === "home" ? "Samuel — Programmer di Samarinda" : `${t(NAV_KEY[view])} — Samuel`;
+    document.title = view === "home" ? PROFILE.name : `${t(NAV_KEY[view])} — ${PROFILE.name}`;
   }
 
   function readHash() {
@@ -105,27 +105,63 @@
     }).join("");
   }
 
-  function card(p) {
+  // Ikon orang untuk anggota tim. Lingkaran terakhir (berwarna) = aku.
+  const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c.9-3.3 3.5-5 6.5-5s5.6 1.7 6.5 5"/></svg>';
+  const avatars = (n, cls = "") =>
+    `<span class="avatars ${cls}" aria-hidden="true">${Array.from({ length: n }, (_, i) =>
+      `<span class="avatar${i === n - 1 ? " avatar-me" : ""}">${PERSON}</span>`).join("")}</span>`;
+  const teamSize = (p) => t("project.teamSize").replace("{n}", p.team.size);
+
+  // Info project tim. compact = versi ringkas untuk beranda.
+  function teamBlock(p, compact) {
+    if (compact) {
+      return `
+      <span class="team team-compact">
+        ${avatars(p.team.size)}
+        <span class="team-text"><b>${esc(teamSize(p))}</b>, ${esc(t("project.teamNote"))}</span>
+      </span>`;
+    }
     return `
-      <li>
-        <button class="card" type="button" data-project="${esc(p.slug)}" aria-haspopup="dialog">
-          <span class="card-top mono">
-            <span>${esc(p.year)} · ${esc(t("filter." + p.category))}</span>
-            ${p.featured ? `<span class="badge">${esc(t("project.featured"))}</span>` : ""}
+      <span class="team team-full">
+        ${avatars(p.team.size, "avatars-lg")}
+        <span class="team-size">${esc(teamSize(p))}</span>
+        <span class="team-note">${esc(t("project.teamNote"))}</span>
+      </span>`;
+  }
+
+  // mode "wide" = halaman Projects (project tim jadi kartu besar selebar baris)
+  // mode "home" = beranda (lebih ringkas)
+  function card(p, mode) {
+    const wide = mode === "wide";
+    const home = mode === "home";
+    const badge = p.team
+      ? `<span class="badge badge-team">${esc(t("project.team"))}</span>`
+      : p.featured ? `<span class="badge">${esc(t("project.featured"))}</span>` : "";
+    return `
+      <li class="${p.team && wide ? "wide" : ""}">
+        <button class="card${p.team ? " card-team" : ""}" type="button" data-project="${esc(p.slug)}" aria-haspopup="dialog">
+          <span class="card-main">
+            <span class="card-top mono">
+              <span>${esc(p.year)} · ${esc(t("filter." + p.category))}</span>
+              ${badge}
+            </span>
+            <span class="card-title">${esc(p.title)}</span>
+            <span class="card-summary">${esc(pick(p.summary))}</span>
+            ${home ? "" : `<span class="card-stack mono">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</span>`}
           </span>
-          <span class="card-title">${esc(p.title)}</span>
-          <span class="card-summary">${esc(pick(p.summary))}</span>
-          <span class="card-stack mono">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</span>
+          ${p.team ? teamBlock(p, home) : ""}
         </button>
       </li>`;
   }
 
+  // Project tim paling atas, lalu unggulan, lalu sisanya.
+  const rank = (p) => (p.team ? 2 : 0) + (p.featured ? 1 : 0);
   function sortedProjects() {
-    return PROJECTS.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    return PROJECTS.slice().sort((a, b) => rank(b) - rank(a));
   }
 
   function renderFeatured() {
-    $("#featured-list").innerHTML = PROJECTS.filter((p) => p.featured).slice(0, 3).map(card).join("");
+    $("#featured-list").innerHTML = sortedProjects().filter((p) => p.featured).slice(0, 3).map((p) => card(p, "home")).join("");
   }
 
   function renderProjects() {
@@ -133,7 +169,7 @@
       (p) => filter === "all" || p.category === filter || (filter === "python" && p.stack.includes("Python"))
     );
     $("#project-list").innerHTML = list.length
-      ? list.map(card).join("")
+      ? list.map((p) => card(p, "wide")).join("")
       : `<li class="cards-empty">${esc(t("project.empty"))}</li>`;
     $("#stat-projects").textContent = PROJECTS.length;
   }
@@ -158,7 +194,11 @@
         <button class="sheet-close" type="button" data-action="close-sheet" aria-label="${esc(t("project.close"))}">×</button>
       </div>
       <p class="sheet-summary">${esc(pick(p.summary))}</p>
-      ${p.team ? `<p class="sheet-team">${esc(pick(p.team))}</p>` : ""}
+      ${p.team ? `
+      <div class="sheet-team">
+        ${avatars(p.team.size, "avatars-lg")}
+        <p><b>${esc(teamSize(p))}</b><span>${esc(t("project.teamNote"))}</span></p>
+      </div>` : ""}
       <ul class="points">${pick(p.points).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="sheet-stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
       <div class="sheet-actions">${links.join("")}</div>`;

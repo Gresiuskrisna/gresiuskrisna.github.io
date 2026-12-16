@@ -7,10 +7,11 @@ Website portofolio pribadi Gresius Krisna Samuel (Samuel).
 
 ## Isinya
 
-- Empat halaman yang ganti pakai tab: Beranda, Project, Tentang, Kontak (di HP menunya ada di bawah)
+- Empat halaman yang ganti pakai tab: Home, Projects, About, Contact (di HP menunya ada di bawah)
+- Project tim ditampilkan paling atas dengan nama semua anggotanya
 - Filter project per kategori dan detail tiap project dalam popup
 - Daftar repo yang terakhir di-update, diambil langsung dari GitHub
-- Dua bahasa (Indonesia / English) dan mode terang / gelap, pilihan pengunjung diingat
+- Dua bahasa: English (default) dan Indonesia, plus mode terang / gelap. Pilihan pengunjung diingat
 - Pencarian cepat: tekan `Ctrl K` atau `/`. Tombol `1`–`4` buat pindah halaman
 - Jam lokal Samarinda (WITA)
 - Form kontak yang membuka aplikasi email pengunjung
