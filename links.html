@@ -23,10 +23,8 @@
   </script>
   <style>
     body { min-height: 100svh; display: flex; flex-direction: column; }
-    .links-page { width: 100%; max-width: 460px; margin: 0 auto; padding: 64px 20px 40px; flex: 1; }
-    .links-head { text-align: center; margin-bottom: 32px; }
-    .links-head h1 { font: 400 32px/1.15 var(--serif); margin: 0; letter-spacing: -0.01em; }
-    .links-head p { margin: 8px 0 0; color: var(--muted); }
+    .links-page { width: 100%; max-width: 460px; margin: 0 auto; padding: 64px 20px 40px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .link-list a {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -48,10 +46,7 @@
   </button>
 
   <main class="links-page">
-    <header class="links-head">
-      <h1>Gresius Krisna Samuel</h1>
-      <p>Student &amp; programmer · Samarinda, Indonesia</p>
-    </header>
+    <h1 class="sr-only">Gresius Krisna Samuel — Links</h1>
 
     <ul class="link-list">
       <li><a class="primary" href="./">Portfolio <small>projects &amp; contact</small></a></li>
