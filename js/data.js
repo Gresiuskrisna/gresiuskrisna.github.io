@@ -255,8 +255,8 @@ const I18N = {
     "about.p3":
       "I like to sketch a flowchart before I write any code, and I finish each project with a clear README so anyone can understand how it works.",
     "skills.title": "What I use",
-    "contact.title": "Get in touch",
-    "contact.lead": "The quickest way to reach me is a DM on Instagram. For anything longer, email works best.",
+    "contact.title": "Let's talk",
+    "contact.lead": "Have an idea, a question, or just want to say hi? Send me a message.",
     "contact.copy": "Copy",
     "contact.copied": "Email copied",
     "form.title": "Send a message",
@@ -324,8 +324,8 @@ const I18N = {
     "about.p3":
       "Sebelum menulis kode, aku biasanya membuat flowchart dulu. Setiap project juga aku lengkapi dengan README yang jelas, supaya orang lain mudah memahaminya.",
     "skills.title": "Yang aku pakai",
-    "contact.title": "Hubungi aku",
-    "contact.lead": "Cara paling cepat menghubungiku lewat DM Instagram. Kalau pesannya panjang, kirim lewat email saja.",
+    "contact.title": "Yuk ngobrol",
+    "contact.lead": "Punya ide, pertanyaan, atau cuma mau nyapa? Kirim pesan aja.",
     "contact.copy": "Salin",
     "contact.copied": "Email disalin",
     "form.title": "Kirim pesan",
