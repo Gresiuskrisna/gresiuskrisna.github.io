@@ -30,6 +30,9 @@ Semua teks dan data ada di [`js/data.js`](js/data.js):
 
 Edit, commit, push. GitHub Pages akan update otomatis dalam satu atau dua menit.
 
+Setelah ngedit file CSS atau JS, naikin juga angka `?v=` di `index.html` (misalnya `?v=2` jadi `?v=3`).
+Tanpa itu, browser pengunjung bisa masih pakai file lama sampai sekitar 10 menit.
+
 ## Jalankan di komputer sendiri
 
 ```bash
