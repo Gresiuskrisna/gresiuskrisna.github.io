@@ -1,9 +1,9 @@
-# gresiuskrisna.github.io
+# Portofolio
 
 Website portofolio pribadi Gresius Krisna Samuel (Samuel).
 
-**Live:** https://gresiuskrisna.github.io
-**Halaman link (buat bio IG):** https://gresiuskrisna.github.io/links.html
+**Live:** https://gresiuskrisna.github.io/Portofolio/
+**Halaman link (buat bio IG):** https://gresiuskrisna.github.io/Portofolio/links.html
 
 ## Isinya
 
