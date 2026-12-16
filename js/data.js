@@ -14,7 +14,7 @@ const PROFILE = {
   instagram: "nathzellw",
   github: "Gresiuskrisna",
   // Repo yang nggak perlu muncul di "Recently updated"
-  hideRepos: ["porto", "Portofolio", "works", "Work", "StudiKasus_3"],
+  hideRepos: ["porto", "works", "Work", "StudiKasus_3"],
 };
 
 const SKILLS = [
